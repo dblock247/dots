@@ -1,0 +1,54 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "ui_font_family": "FiraCode Nerd Font Propo",
+  "prettier": {
+    "allowed": true,
+  },
+  "colorize_brackets": true,
+  "show_whitespaces": "all",
+  "use_display_p3": false,
+  "semantic_tokens": "off",
+  "document_folding_ranges": "on",
+  "document_symbols": "on",
+  "diff_view_style": "split",
+  "line_ending": "detect",
+  "format_on_save": "on",
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000,
+    },
+  },
+  "terminal": {
+    "font_size": 16.0,
+    "font_family": "FiraCode Nerd Font Mono",
+    "font_fallbacks": ["Fira Code", "Symbols Nerd Font Mono"],
+  },
+  "ssh_connections": [
+    {
+      "host": "agent.elbee.dev",
+      "username": "pi",
+      "args": [],
+      "projects": [
+        {
+          "paths": ["/home/pi/developer/kits"],
+        },
+      ],
+    },
+  ],
+  "icon_theme": "Material Icon Theme",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false,
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 16.0,
+  "theme": "JetBrains Rider Dark",
+}

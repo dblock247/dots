@@ -1,0 +1,117 @@
+# Colors
+export LS_COLORS="di=34:ln=35:so=32:pi=33:ex=00:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=34:ow=34"
+
+# Aliases
+alias dots='cd ${HOME}/.dots'
+alias py='python3'
+alias vi='nvim'
+alias vim='nvim'
+alias src='exec zsh -l'
+
+# Custom Helm shortcuts
+alias h='helm'
+alias hin='helm install'
+alias hun='helm uninstall'
+alias hse='helm search'
+alias hup='helm upgrade'
+alias hls='helm list'
+alias hst='helm status'
+alias hhi='helm history'
+alias hgv='helm get values'
+alias ht='helm template'
+alias hro='helm rollback'
+alias hra='helm repo add'
+alias hru='helm repo update'
+
+# Docker Sandboxes
+alias sbxl='sbx ls'        # List sandboxes
+alias sbxi='sbx inspect'   # Show sandbox details
+alias sbxc='sbx create'    # Create a sandbox
+alias sbxr='sbx run'       # Run an agent
+alias sbxe='sbx exec -it'  # Run an interactive command inside a sandbox
+
+case $OSTYPE in
+  darwin*)
+    # macOS shortcuts
+    alias o='open .'
+    ;;
+  linux*)
+    # Linux shortcuts
+    alias dir='dir --color=auto'
+    alias vdir='vdir --color=auto'
+    alias o='xdg-open .'
+    ;;
+esac
+
+case $OSTYPE in
+  darwin*|linux*)
+    # Shared shortcuts
+    alias l='ls'
+    alias ll='ls -lAh'
+    alias la='ls -a'
+    alias lal='ls -lah'
+    alias fgrep='grep -F'
+    alias egrep='grep -E'
+    alias less='less -R'
+    alias b='bundle exec'
+    ;;
+esac
+
+# Functions
+
+# Usage: klogs <app> [--errors|-e [-C lines]] [kubectl flags...]
+# Only the app name is required. It matches pods labeled app=<app>.
+#
+# klogs my-app                         Follow all logs.
+# klogs my-app -e                      Match error-like lines (including ERR and
+#                                      FTL), with 3 lines before and after each.
+# klogs my-app --errors -C 5           Show 5 lines before and after each match.
+# klogs my-app -e -C 0                 Show only matching lines.
+# klogs my-app -e --since=10m -n prod   Start 10 minutes back in prod, then follow.
+#
+# Put -e or --errors right after the app name, and -C right after that.
+# Remaining flags, such as --since, -n, and --prefix, go to kubectl.
+#
+# --since looks back from now: 30s = 30 seconds, 10m = 10 minutes, 2h = 2 hours.
+# Combine units without spaces: --since=1h30m looks back 90 minutes.
+# Use --since=24h for one day; 1d isn't supported.
+# For a specific start time, use --since-time=2026-08-24T09:00:00Z (Z means UTC).
+# Use either --since or --since-time, not both. klogs keeps following new logs.
+klogs() {
+  setopt localoptions pipefail
+
+  if [ -z "${1:-}" ]; then
+    printf 'Usage: klogs <app> [--errors|-e [-C lines]] [kubectl flags...]\n' >&2
+    return 2
+  fi
+
+  local app="$1" context=3
+  shift
+
+  case "${1:-}" in
+    --errors|-e)
+      shift
+      if [ "${1:-}" = "-C" ]; then
+        case "${2:-}" in
+          ''|*[!0-9]*)
+            printf 'klogs: -C needs a nonnegative number of lines\n' >&2
+            return 2
+            ;;
+        esac
+        context="$2"
+        shift 2
+      fi
+
+      kubectl logs -f -l "app=$app" --tail=-1 "$@" |
+        grep --line-buffered -Eiw -C "$context" 'error|err|fatal|ftl|panic|exception'
+      ;;
+    *)
+      kubectl logs -f -l "app=$app" --tail=-1 "$@"
+      ;;
+  esac
+}
+
+# Machine-specific aliases
+if [[ -f "$HOME/.aliases.local" ]]; then
+  source "$HOME/.aliases.local"
+fi

@@ -1,0 +1,615 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+scan_timeout = 100
+command_timeout = 500
+add_newline = false
+follow_symlinks = false
+continuation_prompt = '▶▶ '
+palette = "tokyonight_night"
+
+format = """
+$time\
+$os\
+$directory\
+$shell\
+$git_branch\
+$git_commit\
+$git_metrics\
+$git_status\
+$git_state\
+$sudo\
+$fill\
+$all\
+$kubernetes\
+$line_break\
+$character"""
+
+[aws]
+format = 'on [$symbol($profile )(\($region\) )(\[$duration\] )]($style)'
+symbol = " "
+
+[azure]
+symbol = " "
+
+[scaleway]
+symbol = " "
+
+[battery]
+full_symbol = "󰁹 "
+charging_symbol = "󰂄 "
+discharging_symbol = "󰂃 "
+unknown_symbol = "󰂑 "
+empty_symbol = "󰂎 "
+paused_symbol = "󱞜 "
+
+[buf]
+symbol = " "
+
+[bun]
+symbol = " "
+
+[c]
+symbol = " "
+
+[character]
+format = '$symbol '
+success_symbol = '[➜](bold green) '
+error_symbol = '[✗](bold red) '
+vimcmd_symbol = "[:](bold yellow)"
+
+[cpp]
+symbol = " "
+
+[cmake]
+format = 'via [$symbol($version )]($style)'
+symbol = " "
+
+[cobol]
+symbol = " "
+
+[cmd_duration]
+format = 'took [$duration]($style) '
+
+[conda]
+symbol = " "
+
+[container]
+format = '[$symbol \[$name\]]($style) '
+symbol = " "
+
+[crystal]
+symbol = " "
+
+[dart]
+symbol = " "
+
+[deno]
+symbol = " "
+
+[direnv]
+symbol = " "
+
+[directory]
+format = '[$path]($style)[$read_only]($read_only_style) '
+read_only = " 󰌾"
+style = "blue"
+truncation_length = 3
+truncation_symbol = '.../'
+truncate_to_repo = false
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+"Developer" = "󰲋 "
+"Others" = " "
+
+[docker_context]
+symbol = " "
+
+[dotnet]
+format = 'via [$symbol($version )(🎯 $tfm )]($style)'
+version_format = 'v${raw}'
+symbol = " "
+heuristic = true
+detect_extensions = ['csproj', 'fsproj', 'sln', 'slnx', 'xproj']
+detect_files = ['global.json', 'project.json', 'Directory.Build.props', 'Directory.Build.targets', 'Directory.Packages.props', 'Packages.props']
+detect_folders = []
+style = 'bold blue'
+disabled = false
+
+[elixir]
+symbol = " "
+
+[elm]
+symbol = " "
+
+[erlang]
+symbol = " "
+
+[fennel]
+symbol = " "
+
+[fill]
+symbol = ' '
+
+[fortran]
+symbol = " "
+
+[fossil_branch]
+symbol = " "
+
+[gcloud]
+symbol = "󱇶 "
+
+[gleam]
+symbol = " "
+
+[git_branch]
+format = '[$symbol$branch(:$remote_branch)]($style) '
+symbol = " "
+
+[git_commit]
+format = '[\($hash$tag\)]($style) '
+tag_symbol = '  '
+tag_disabled = false
+only_detached = true
+
+[git_metrics]
+disabled = false
+format = '([+$added]($added_style) )([-$deleted]($deleted_style) )'
+
+[git_state]
+disabled = false
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+
+# [git_status]
+# disabled = false
+# format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[git_status]
+format = "[$untracked$staged$modified$renamed$conflicted$ahead_behind ]($style)"
+# options available for format
+staged     = "[+](green)"
+modified   = "[!](yellow)"
+renamed    = "[»](blue)"
+deleted    = "[-](red)"
+untracked  = "[?](red)"
+stashed    = "[≡](lavender)"
+conflicted = "[✖](red bold)"
+
+ahead      = "[⇡${count}](teal)"
+behind     = "[⇣${count}](peach)"
+diverged   = "[⇕⇡${ahead_count}⇣${behind_count}](mauve)"
+
+[golang]
+symbol = " "
+
+[gradle]
+symbol = " "
+
+[guix_shell]
+symbol = " "
+
+[haskell]
+symbol = " "
+
+[haxe]
+symbol = " "
+
+[helm]
+format = 'via [$symbol($version )]($style)'
+symbol = " "
+
+[hg_branch]
+symbol = " "
+
+[hostname]
+ssh_symbol = " "
+
+[java]
+symbol = " "
+
+[jj_bookmark]
+symbol = " "
+
+[jobs]
+format = '[$symbol$number]($style) '
+
+[julia]
+symbol = " "
+
+[kotlin]
+symbol = " "
+
+[kubernetes]
+disabled = false
+format = '[$symbol$context( \($namespace\))]($style) '
+symbol = "󱃾 "
+
+[lua]
+format = 'via [$symbol($version )]($style)'
+symbol = " "
+
+[maven]
+symbol = " "
+
+[memory_usage]
+symbol = "󰍛 "
+
+[meson]
+symbol = "󰔷 "
+
+[mojo]
+symbol = "󰈸 "
+
+[nats]
+symbol = " "
+
+[netns]
+symbol = "󰛳 "
+
+[nim]
+symbol = " "
+
+[nix_shell]
+symbol = " "
+
+[nodejs]
+format = 'via [$symbol($version )]($style)'
+symbol = " "
+
+[ocaml]
+symbol = " "
+
+[odin]
+symbol = "󰟢 "
+
+[opa]
+symbol = " "
+
+[openstack]
+symbol = " "
+
+[os]
+disabled = false
+format = '[$symbol]($style) '
+
+[os.symbols]
+AIX = " "
+AlmaLinux = " "
+Alpaquita = " "
+Alpine = " "
+ALTLinux = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = " "
+Artix = " "
+Bazzite = " "
+Bluefin = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Elementary = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = " "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Hurd = " "
+Illumos = " "
+InstantOS = " "
+Ios = "󰀷 "
+Kali = " "
+KDENeon = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = " "
+OpenCloudOS = " "
+openEuler = " "
+openSUSE = " "
+OracleLinux = "󰺡 "
+PikaOS = " "
+Pop = " "
+Raspbian = " "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Redox = "󰀘 "
+RockyLinux = " "
+Solus = " "
+SUSE = " "
+Ubuntu = " "
+Ultramarine = " "
+Unknown = " "
+Uos = " "
+Void = " "
+Windows = "󰍲 "
+Zorin = " "
+
+[package]
+format = 'is [$symbol$version]($style) '
+symbol = "󰏗 "
+
+[perl]
+symbol = " "
+
+[php]
+symbol = " "
+
+[pijul_channel]
+symbol = " "
+
+[pixi]
+symbol = "󰏗 "
+
+[pulumi]
+symbol = " "
+
+[purescript]
+symbol = " "
+
+[python]
+format = 'via [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+symbol = " "
+
+[raku]
+symbol = "󱖊 "
+
+[red]
+symbol = "󱍼 "
+
+[rlang]
+symbol = "󰟔 "
+
+[ruby]
+symbol = " "
+
+[rust]
+format = 'via [$symbol($version )]($style)'
+symbol = "󱘗 "
+
+[scala]
+symbol = " "
+
+[shlvl]
+symbol = "󰹍 "
+
+[shell]
+format = '[$indicator]($style) '
+disabled = false
+
+[singularity]
+symbol = " "
+
+[solidity]
+symbol = " "
+
+[spack]
+symbol = " "
+
+[status]
+symbol = " "
+
+[sudo]
+disabled = false
+format = '[as $symbol]($style)'
+symbol = " "
+
+[swift]
+format = 'via [$symbol($version )]($style)'
+symbol = " "
+
+[time]
+disabled = false
+format = '[$time]($style) '
+
+[terraform]
+format = 'via [$symbol$workspace]($style) '
+symbol = " "
+
+[vlang]
+symbol = " "
+
+[typst]
+symbol = " "
+
+[vagrant]
+symbol = " "
+
+[xmake]
+symbol = " "
+
+[zig]
+format = 'via [$symbol($version )]($style)'
+symbol = " "
+
+[palettes.custom1]
+# --- background ---
+crust = "#11111b"
+mantle = "#181825"
+base = "#1e1e2e" # git branch bg
+
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+
+# --- text ---
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+
+# NOTE: Custom Palettes
+#
+# --- accents (catppuccin_mocha) ---
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe" # git branch fg
+
+[palettes.gruvbox_dark]
+# --- background ---
+crust = "#1d2021"
+mantle = "#282828"
+base = "#fbf1c7" # git branch bg
+
+surface0 = "#3c3836"
+surface1 = "#504945"
+surface2 = "#665c54"
+
+overlay0 = "#7c6f64"
+overlay1 = "#a89984"
+overlay2 = "#bdae93"
+
+# --- text ---
+text = "#ebdbb2"
+subtext0 = "#d5c4a1"
+subtext1 = "#fbf1c7"
+
+# --- accents gruvbox ---
+rosewater = "#fbf1c7"
+flamingo = "#fe8019"
+pink = "#d3869b"
+mauve = "#d3869b"
+red = "#cc241d"
+maroon = "#fb4934"
+peach = "#fe8019"
+yellow = "#d79921"
+green = "#98971a"
+teal = "#8ec07c"
+sky = "#8ec07c"
+sapphire = "#83a598"
+blue = "#458588"
+lavender = "#d3869b" # git branch fg
+
+[palettes.tokyonight_night]
+# --- background ---
+crust = "#16161e"
+mantle = "#16161e"
+base = "#1a1b26" # git branch bg
+
+surface0 = "#292e42"
+surface1 = "#3b4261"
+surface2 = "#414868"
+
+overlay0 = "#565f89"
+overlay1 = "#737aa2"
+overlay2 = "#9aa5ce"
+
+# --- text ---
+text = "#c0caf5"
+subtext0 = "#a9b1d6"
+subtext1 = "#c0caf5"
+
+# --- accents tokyonight ---
+rosewater = "#c0caf5"
+flamingo = "#ff9e64"
+pink = "#f7768e"
+mauve = "#bb9af7"
+red = "#f7768e"
+maroon = "#f7768e"
+peach = "#ff9e64"
+yellow = "#e0af68"
+green = "#9ece6a"
+teal = "#7dcfff"
+sky = "#7dcfff"
+sapphire = "#7aa2f7" # dir fg
+blue = "#7aa2f7"
+lavender = "#bb9af7" # git branch fg
+
+[palettes.solarized_osaka]
+# --- background ---
+crust = "#00141a"
+mantle = "#002029"
+base = "#002b36" # git branch bg
+
+surface0 = "#073642"
+surface1 = "#0f3b47"
+surface2 = "#124652"
+
+overlay0 = "#586e75"
+overlay1 = "#657b83"
+overlay2 = "#839496"
+
+# --- text ---
+text = "#93a1a1"
+subtext0 = "#839496"
+subtext1 = "#93a1a1"
+
+# --- accents ---
+rosewater = "#eee8d5"
+flamingo = "#dc322f"
+pink = "#d33682"
+mauve = "#6c71c4"
+red = "#dc322f"
+maroon = "#cb4b16"
+peach = "#cb4b16"
+yellow = "#b58900"
+# green = "#859900"
+green = "#61AFEF"
+# teal = "#2aa198"
+teal = "#94e2d5"
+sky = "#2aa198"
+sapphire = "#268bd2" # dir fg
+blue = "#268bd2"
+lavender = "#f84668" # git branch fg
+
+[palettes.one_dark]
+# --- background ---
+crust = "#21252B"
+mantle = "#282C34"
+base = "#181825" # git branch bg
+
+surface0 = "#353B45"
+surface1 = "#3E4452"
+surface2 = "#484F5E"
+overlay0 = "#5C6370"
+overlay1 = "#636D83"
+overlay2 = "#ABB2BF"
+
+# --- text ---
+text = "#ABB2BF"
+subtext0 = "#5C6370"
+subtext1 = "#ABB2BF"
+
+# --- accents ---
+rosewater = "#ABB2BF"
+flamingo = "#E06C75"
+pink = "#C678DD"
+mauve = "#C678DD"
+red = "#E06C75"
+maroon = "#E06C75"
+peach = "#D19A66"
+yellow = "#E5C07B"
+green = "#98C379"
+teal = "#56B6C2"
+sky = "#56B6C2"
+sapphire = "#61AFEF" # dir fg
+blue = "#61AFEF"
+lavender = "#61AFEF"   # git branch fg

@@ -1,0 +1,15 @@
+\.git
+\.gitattributes
+\.gitignore
+\.DS_Store
+README\.md
+
+# Checkout-only files
+^/sbxenv\.yaml$
+
+# Machine-local config and app state
+^/\.config/zsh/\.aliases\.local$
+^/\.config/zsh/\.zhistory$
+^/\.config/zsh/\.zsh_history$
+^/\.config/zsh/\.zcompdump(\..*)?$
+^/\.config/zed/prompts/prompts-library-db\.[^/]+\.mdb$

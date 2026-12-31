@@ -1,0 +1,3 @@
+# Zsh startup files need LF endings, including on Windows checkouts used by WSL.
+/.zshenv text eol=lf
+/.config/zsh/** text eol=lf
